@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SD REELS BOX | Viral Reels Packs Store</title>
+
+  <!-- Google Fonts: Poppins & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            matte: '#09090b',
+            cardDark: '#121216',
+            cardBorder: '#22222a',
+            neonCyan: '#00e5ff',
+            amberAccent: '#f59e0b',
+          },
+          boxShadow: {
+            'neon': '0 0 24px rgba(0, 229, 255, 0.22)',
+            'amber-glow': '0 0 24px rgba(245, 158, 11, 0.22)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-card: #e2e8f0;
+      --text-main: #0f172a;
+      --accent-primary: #0284c7;
+      --accent-secondary: #d97706;
+    }
+    html.dark {
+      --bg-page: #09090b;
+      --bg-card: #121216;
+      --border-card: #22222a;
+      --text-main: #f4f4f5;
+      --accent-primary: #00e5ff;
+      --accent-secondary: #f59e0b;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html.dark .gradient-text {
+      background: linear-gradient(135deg, #00e5ff 0%, #38bdf8 45%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-grid {
+      background-image: radial-gradient(rgba(2, 132, 199, 0.14) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    html.dark .hero-grid {
+      background-image: radial-gradient(rgba(0, 229, 255, 0.14) 1px, transparent 1px);
+    }
+    .pack-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .pack-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(2, 132, 199, 0.45);
+      box-shadow: 0 12px 32px -8px rgba(2, 132, 199, 0.15);
+    }
+    html.dark .pack-card:hover {
+      border-color: rgba(0, 229, 255, 0.55);
+      box-shadow: 0 12px 32px -8px rgba(0, 229, 255, 0.18);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-page);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #27272a;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+    @keyframes newsTickerSlide {
+      0% {
+        transform: translateX(100%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+    .news-marquee-track {
+      display: inline-block;
+      white-space: nowrap;
+      padding-left: 100%;
+      animation: newsTickerSlide 16s linear infinite;
+    }
+    .news-marquee-wrapper:hover .news-marquee-track {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-matte text-slate-900 dark:text-zinc-100 min-h-screen flex flex-col selection:bg-sky-600 dark:selection:bg-neonCyan selection:text-white dark:selection:text-matte">
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-2.5 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ==================== TOP LATEST NEWS & COUNTDOWN BAR (ADMIN CONTROLLED) ==================== -->
+  <div id="top-news-bar" class="hidden relative z-50 bg-gradient-to-r from-sky-600 via-cyan-600 to-amber-500 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 border-b border-sky-400/40 dark:border-neonCyan/30 text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2.5 text-xs">
+      <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/25 dark:bg-neonCyan/15 border border-white/25 dark:border-neonCyan/40 text-[10px] font-extrabold uppercase tracking-wider text-white dark:text-neonCyan">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-300 dark:bg-neonCyan animate-ping"></span>
+        Latest News
+      </span>
+
+      <div class="news-marquee-wrapper flex-1 overflow-hidden relative py-0.5">
+        <div id="top-news-marquee-text" class="news-marquee-track font-semibold text-xs sm:text-[13px] tracking-wide text-white dark:text-zinc-100">
+          🔥 Flash Sale! Get Instant Access to Viral Reels Packs Today!
+        </div>
+      </div>
+
+      <div id="top-news-timer-badge" class="hidden shrink-0 items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/30 dark:bg-amberAccent/15 border border-white/25 dark:border-amberAccent/40 font-mono font-bold text-[11px] text-amber-200 dark:text-amberAccent">
+        <i class="fa-regular fa-clock text-[10px]"></i>
+        <span id="top-news-timer-text">00h 00m 00s</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-matte/85 border-b border-slate-200 dark:border-cardBorder transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
+      <!-- Top-Left Brand Logo (Secret 5-tap within 3 seconds trigger for Admin Panel) -->
+      <div id="brand-logo-trigger" onclick="handleSecretLogoTap()" role="button" tabindex="0" class="flex items-center gap-3 cursor-pointer select-none group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 via-cyan-400 to-amber-500 p-[2px] shadow-md dark:shadow-neon overflow-hidden shrink-0">
+          <div class="w-full h-full bg-white dark:bg-matte rounded-[10px] flex items-center justify-center overflow-hidden transition-colors">
+            <img
+              id="nav-brand-logo-img"
+              src="https://ibb.co/zHZKhS3W"
+              alt="SD REELS BOX Logo"
+              onerror="handleBrandLogoError(this, 'nav-logo-fallback')"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform"
+            />
+            <svg id="nav-logo-fallback" class="hidden w-6 h-6 group-hover:scale-110 transition-transform" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#06b6d4" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M15 13L23.5 18L15 23V13Z" fill="#06b6d4"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span id="nav-store-name" class="font-display font-black text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white">
+            SD REELS BOX
+          </span>
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-600 dark:text-amberAccent -mt-1">
+            Viral Creator Vault
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Actions: Theme Toggle & My Purchases -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          id="theme-toggle-btn"
+          onclick="toggleTheme()"
+          aria-label="Toggle Dark or Light Mode"
+          title="Switch Light / Dark Mode"
+          class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-cardDark hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-cardBorder hover:border-sky-500/50 dark:hover:border-neonCyan/50 flex items-center justify-center text-slate-700 dark:text-amberAccent transition"
+        >
+          <i id="theme-toggle-icon" class="fa-solid fa-sun text-base"></i>
+        </button>
+
+        <button onclick="openPurchasesModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-cardDark hover:bg-slate-200 dark:hover:bg-zinc-800/90 border border-slate-200 dark:border-cardBorder hover:border-sky-500/50 dark:hover:border-neonCyan/50 text-xs sm:text-sm font-semibold text-slate-800 dark:text-zinc-100 flex items-center gap-2 transition">
+          <i class="fa-solid fa-folder-open text-sky-600 dark:text-neonCyan"></i>
+          <span class="hidden sm:inline">My Purchases</span>
+          <span id="purchase-count-badge" class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-sky-600 dark:bg-neonCyan text-white dark:text-matte">0</span>
+        </button>
+
+        <button
+          id="menu-open-btn"
+          onclick="openMenuDrawer()"
+          aria-label="Open Menu"
+          title="Menu"
+          class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-cardDark hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-cardBorder hover:border-sky-500/50 dark:hover:border-neonCyan/50 flex items-center justify-center text-slate-800 dark:text-zinc-100 transition"
+        >
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SLIDE-OUT MENU DRAWER ==================== -->
+  <div id="menu-drawer-overlay" onclick="closeMenuDrawer()" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm transition-opacity"></div>
+  <aside id="menu-drawer" class="fixed top-0 right-0 z-50 h-full w-80 max-w-[85vw] bg-white dark:bg-[#0c0c0f] border-l border-slate-200 dark:border-zinc-800/90 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <div class="px-6 py-5 border-b border-slate-200 dark:border-zinc-800/80 flex items-center justify-between">
+      <span class="font-display font-extrabold text-lg text-slate-900 dark:text-white">Menu</span>
+      <button
+        onclick="closeMenuDrawer()"
+        aria-label="Close Menu"
+        class="w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800/80 flex items-center justify-center text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition"
+      >
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+    <nav class="p-6 flex flex-col gap-2">
+      <button onclick="scrollToPacksSection(); closeMenuDrawer();" class="w-full py-3.5 px-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-900/70 flex items-center justify-between text-left font-semibold text-[15px] text-slate-900 dark:text-white transition">
+        <span>Reels Packs</span>
+        <span class="text-sky-600 dark:text-neonCyan text-base font-bold">&rarr;</span>
+      </button>
+
+      <button onclick="closeMenuDrawer(); openPurchasesModal();" class="w-full py-3.5 px-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-900/70 flex items-center justify-between text-left font-semibold text-[15px] text-slate-900 dark:text-white transition">
+        <span>My Purchases</span>
+        <span id="drawer-purchase-count-badge" class="px-2.5 py-0.5 rounded-full bg-sky-500/15 dark:bg-cyan-500/15 border border-sky-500/30 dark:border-cyan-500/30 text-sky-700 dark:text-neonCyan text-xs font-extrabold">0</span>
+      </button>
+
+      <button onclick="closeMenuDrawer(); openModal('privacy-modal');" class="w-full py-3.5 px-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-900/70 flex items-center justify-between text-left font-medium text-[15px] text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white transition">
+        <span>Privacy Policy</span>
+      </button>
+
+      <button onclick="closeMenuDrawer(); openModal('terms-modal');" class="w-full py-3.5 px-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-900/70 flex items-center justify-between text-left font-medium text-[15px] text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white transition">
+        <span>Terms &amp; Conditions</span>
+      </button>
+
+      <a
+        id="drawer-telegram-link"
+        href="https://t.me/SDREELBOXSUPPORT_bot"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-3 w-full px-5 py-3.5 rounded-2xl bg-sky-500/10 dark:bg-cyan-950/45 hover:bg-sky-500/20 dark:hover:bg-cyan-950/75 border border-sky-500/40 dark:border-cyan-500/35 text-sky-700 dark:text-neonCyan font-semibold text-[15px] flex items-center justify-between transition"
+      >
+        <span>Telegram Support</span>
+        <span class="text-base leading-none">&#8599;</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-grow">
+
+    <!-- 1. STOREFRONT VIEW -->
+    <section id="storefront-view">
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden hero-grid border-b border-slate-200 dark:border-cardBorder">
+        <div class="absolute -top-28 -left-24 w-80 h-80 bg-sky-500/10 dark:bg-neonCyan/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-16 -right-24 w-80 h-80 bg-amber-500/10 dark:bg-amberAccent/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-cardDark border border-sky-500/30 dark:border-neonCyan/30 text-xs font-semibold text-sky-700 dark:text-neonCyan mb-6 shadow-sm dark:shadow-neon">
+            <span class="w-2 h-2 rounded-full bg-sky-600 dark:bg-neonCyan animate-ping"></span>
+            4K / 60FPS • No Watermark • Instant Google Drive Access
+          </div>
+
+          <!-- Exact Two-Line Headline -->
+          <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight max-w-4xl mx-auto leading-[1.12]">
+            <span class="block text-slate-900 dark:text-white">Grow 10X Faster With</span>
+            <span class="block gradient-text mt-1">Viral Reels Packs</span>
+          </h1>
+
+          <p class="mt-5 text-sm sm:text-base text-slate-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+            Ready-to-upload viral clips curated for Instagram Reels &amp; YouTube Shorts creators. Select any bundle, pay via UPI, and unlock your Google Drive folder immediately.
+          </p>
+
+          <!-- Key Highlights (Dynamic Reels Pack Count) -->
+          <div class="mt-8 grid grid-cols-3 gap-3 sm:gap-5 max-w-xl mx-auto">
+            <div class="p-3.5 rounded-2xl bg-white/95 dark:bg-cardDark/90 border border-slate-200 dark:border-cardBorder shadow-sm dark:shadow-none">
+              <div class="font-display font-black text-lg sm:text-2xl text-sky-600 dark:text-neonCyan" id="hero-pack-count">3</div>
+              <div class="text-[11px] sm:text-xs text-slate-600 dark:text-zinc-400 font-medium">Viral Reels Packs</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/95 dark:bg-cardDark/90 border border-slate-200 dark:border-cardBorder shadow-sm dark:shadow-none">
+              <div class="font-display font-black text-lg sm:text-2xl text-amber-600 dark:text-amberAccent">Instant</div>
+              <div class="text-[11px] sm:text-xs text-slate-600 dark:text-zinc-400 font-medium">Drive Delivery</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/95 dark:bg-cardDark/90 border border-slate-200 dark:border-cardBorder shadow-sm dark:shadow-none">
+              <div class="font-display font-black text-lg sm:text-2xl text-indigo-600 dark:text-sky-400">1080p–4K</div>
+              <div class="text-[11px] sm:text-xs text-slate-600 dark:text-zinc-400 font-medium">No Watermark</div>
+            </div>
+          </div>
+
+          <!-- Search & Price Sort -->
+          <div class="mt-9 max-w-2xl mx-auto flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-grow">
+              <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-zinc-500 text-sm"></i>
+              <input
+                type="text"
+                id="search-input"
+                oninput="renderStorePacks()"
+                placeholder="Search packs (Cricket, Luxury Cars, Motivation)..."
+                class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan shadow-sm dark:shadow-none transition"
+              />
+            </div>
+            <select
+              id="sort-select"
+              onchange="renderStorePacks()"
+              class="px-4 py-3.5 rounded-2xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder text-sm font-medium text-slate-800 dark:text-zinc-200 focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan shadow-sm dark:shadow-none cursor-pointer"
+            >
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Packs Grid Section -->
+      <div id="reels-packs-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex items-center justify-between gap-4 mb-7">
+          <div>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white flex items-center gap-2.5">
+              <span class="w-2 h-6 rounded-full bg-gradient-to-b from-sky-500 dark:from-neonCyan to-amber-500 dark:to-amberAccent inline-block"></span>
+              Featured Reels Bundles
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-0.5">Tap Buy Now to unlock instant Google Drive access</p>
+          </div>
+          <span id="packs-counter-pill" class="px-3 py-1.5 rounded-xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder text-xs font-semibold text-slate-700 dark:text-zinc-300 shadow-sm dark:shadow-none">
+            3 Packs Available
+          </span>
+        </div>
+
+        <!-- Responsive Cards Grid -->
+        <div id="packs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards rendered dynamically -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-search-state" class="hidden text-center py-16 px-4 rounded-3xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-500/10 dark:bg-neonCyan/10 text-sky-600 dark:text-neonCyan flex items-center justify-center text-2xl mb-3">
+            <i class="fa-solid fa-film"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">No Matching Reels Pack</h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-1">Try searching another keyword or reset your filter.</p>
+          <button onclick="resetSearchFilter()" class="mt-4 px-5 py-2.5 rounded-xl bg-sky-600 dark:bg-neonCyan text-white dark:text-matte font-bold text-xs hover:brightness-105 transition">
+            Show All Packs
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECRET ADMIN PANEL VIEW -->
+    <section id="admin-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <!-- Admin Top Banner -->
+      <div class="p-6 rounded-3xl bg-gradient-to-r from-white via-slate-100 to-white dark:from-cardDark dark:via-zinc-900 dark:to-cardDark border border-sky-500/30 dark:border-neonCyan/30 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm dark:shadow-none">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 dark:bg-amberAccent/15 text-amber-700 dark:text-amberAccent text-xs font-bold mb-2">
+            <i class="fa-solid fa-shield-halved"></i> ADMIN PANEL UNLOCKED (CODE: 300811)
+          </div>
+          <h1 class="font-display font-black text-2xl sm:text-3xl text-slate-900 dark:text-white">SD REELS BOX — Control Center</h1>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 mt-1">
+            Add/Edit reels packs, configure UPI &amp; Telegram settings, sync to GitHub, or export your self-contained <code class="text-sky-600 dark:text-neonCyan font-semibold">index.html</code>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="exportUpdatedHTML()" class="px-4 py-3 rounded-xl bg-sky-600 dark:bg-neonCyan text-white dark:text-matte font-display font-extrabold text-xs sm:text-sm shadow-md dark:shadow-neon hover:brightness-105 flex items-center gap-2 transition">
+            <i class="fa-solid fa-file-code"></i>
+            <span>Export Updated HTML</span>
+          </button>
+          <button onclick="exitAdminPanel()" class="px-4 py-3 rounded-xl bg-slate-200 dark:bg-zinc-800 hover:bg-slate-300 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+            <i class="fa-solid fa-store"></i>
+            <span>Back to Store</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left Column: Add/Edit Pack Form & Store Settings -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Add / Edit Pack Card -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder shadow-lg dark:shadow-xl">
+            <div class="flex items-center justify-between mb-5">
+              <h2 id="pack-form-heading" class="font-display font-extrabold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                <i class="fa-solid fa-circle-plus text-sky-600 dark:text-neonCyan"></i>
+                <span>Add New Reels Pack</span>
+              </h2>
+              <button id="cancel-edit-btn" onclick="resetAdminPackForm()" class="hidden text-xs font-semibold text-rose-500 dark:text-rose-400 hover:underline">
+                Cancel Edit
+              </button>
+            </div>
+
+            <form id="admin-pack-form" onsubmit="saveReelsPack(event)" class="space-y-4">
+              <input type="hidden" id="edit-pack-id" value="" />
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1.5">
+                  Reels Pack Image Link *
+                </label>
+                <input
+                  type="url"
+                  id="input-pack-image"
+                  required
+                  oninput="updateAdminImagePreview(this.value)"
+                  placeholder="https://images.unsplash.com/photo-..."
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-600 focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                />
+                <div class="mt-2.5 relative h-36 rounded-xl overflow-hidden bg-slate-50 dark:bg-matte border border-dashed border-slate-300 dark:border-zinc-700 flex items-center justify-center">
+                  <img id="admin-preview-img" src="" alt="Thumbnail Preview" class="hidden w-full h-full object-cover" onerror="onAdminPreviewError()" />
+                  <div id="admin-preview-placeholder" class="text-center px-4">
+                    <i class="fa-regular fa-image text-2xl text-slate-400 dark:text-zinc-600 mb-1"></i>
+                    <p class="text-[11px] text-slate-500 dark:text-zinc-500">Live cover thumbnail preview will appear here</p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1.5">
+                  Reels Pack Name *
+                </label>
+                <input
+                  type="text"
+                  id="input-pack-name"
+                  required
+                  placeholder="e.g., 500+ Cricket & IPL Viral Reels Pack"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-600 focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1.5">
+                  Reels Pack Description *
+                </label>
+                <textarea
+                  id="input-pack-desc"
+                  rows="3"
+                  required
+                  placeholder="Describe bundle clips count, 4K resolution, zero watermark..."
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-600 focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                ></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1.5">
+                  Reels Pack Price (₹) *
+                </label>
+                <input
+                  type="number"
+                  id="input-pack-price"
+                  min="1"
+                  required
+                  placeholder="149"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm font-bold text-amber-600 dark:text-amberAccent placeholder-slate-400 dark:placeholder-zinc-600 focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amberAccent mb-1.5">
+                  <i class="fa-brands fa-google-drive mr-1"></i> Google Drive Link (Unlocked After Purchase) *
+                </label>
+                <input
+                  type="url"
+                  id="input-pack-drive"
+                  required
+                  placeholder="https://drive.google.com/drive/folders/..."
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-matte border border-amber-500/40 dark:border-amberAccent/40 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-600 focus:outline-none focus:border-amber-600 dark:focus:border-amberAccent"
+                />
+              </div>
+
+              <button type="submit" id="submit-pack-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-cyan-500 dark:from-neonCyan dark:to-sky-400 text-white dark:text-matte font-display font-extrabold text-sm shadow-md dark:shadow-neon hover:brightness-105 flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span>Save Reels Pack</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Store & Payment Settings Card -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder shadow-lg dark:shadow-xl">
+            <h2 class="font-display font-extrabold text-lg text-slate-900 dark:text-white flex items-center gap-2 mb-4">
+              <i class="fa-solid fa-sliders text-amber-600 dark:text-amberAccent"></i>
+              <span>Store &amp; Payment Settings</span>
+            </h2>
+            <form onsubmit="saveStoreSettings(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-400 mb-1">Merchant / Store Name</label>
+                <input
+                  type="text"
+                  id="setting-merchant-name"
+                  required
+                  placeholder="SD REELS BOX"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-400 mb-1">UPI ID (Fallback Direct UPI)</label>
+                <input
+                  type="text"
+                  id="setting-upi-id"
+                  required
+                  placeholder="sdreelsbox@upi"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm font-mono text-sky-700 dark:text-neonCyan focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-400 mb-1">Fallback QR Image Link</label>
+                <input
+                  type="url"
+                  id="setting-qr-link"
+                  required
+                  placeholder="https://ibb.co/xqhwGJSm"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-400 mb-1">Telegram Support Link</label>
+                <input
+                  type="url"
+                  id="setting-telegram-link"
+                  required
+                  placeholder="https://t.me/SDREELBOXSUPPORT_bot"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 dark:bg-amberAccent text-white dark:text-matte font-display font-extrabold text-xs sm:text-sm hover:brightness-105 transition">
+                Update Store Settings
+              </button>
+            </form>
+          </div>
+
+          <!-- GitHub Live Sync Card -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder shadow-lg dark:shadow-xl">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="font-display font-extrabold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                <i class="fa-brands fa-github text-sky-600 dark:text-neonCyan"></i>
+                <span>GitHub Live Sync</span>
+              </h2>
+              <span id="gh-sync-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-zinc-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400">
+                Not Linked
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-zinc-400 mb-4 leading-relaxed">
+              Connect your GitHub repository so any pack, news bar, or setting change you make here auto-updates <code class="text-sky-600 dark:text-neonCyan">store-data.json</code> live for all visitors.
+            </p>
+            <form onsubmit="saveAndSyncGitHub(event)" class="space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-400 mb-1">GitHub Username *</label>
+                  <input
+                    type="text"
+                    id="gh-owner"
+                    required
+                    placeholder="e.g., your-username"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-400 mb-1">Repository Name *</label>
+                  <input
+                    type="text"
+                    id="gh-repo"
+                    required
+                    placeholder="e.g., sd-reels-box"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                  />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-400 mb-1">Branch</label>
+                  <input
+                    type="text"
+                    id="gh-branch"
+                    value="main"
+                    required
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                  />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-400 mb-1">Personal Access Token (Contents: R/W) *</label>
+                  <input
+                    type="password"
+                    id="gh-token"
+                    required
+                    placeholder="github_pat_..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                  />
+                </div>
+              </div>
+              <button type="submit" id="gh-sync-btn" class="w-full py-3 rounded-xl bg-sky-600 dark:bg-neonCyan text-white dark:text-matte font-display font-extrabold text-xs sm:text-sm shadow-md dark:shadow-neon hover:brightness-105 flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>Save &amp; Sync to GitHub</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Latest News & Countdown Banner Card -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder shadow-lg dark:shadow-xl">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h2 class="font-display font-extrabold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                <i class="fa-solid fa-bullhorn text-sky-600 dark:text-neonCyan"></i>
+                <span>Latest News Bar</span>
+              </h2>
+              <span id="news-status-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-zinc-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400">
+                OFF
+              </span>
+            </div>
+
+            <form onsubmit="saveNewsSettings(event)" class="space-y-4">
+              <label for="setting-news-enabled" class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder cursor-pointer select-none">
+                <div>
+                  <span class="block text-xs font-bold text-slate-900 dark:text-white">Show Top News Bar</span>
+                  <span class="block text-[11px] text-slate-500 dark:text-zinc-400">Turn ON to display sliding news at the very top</span>
+                </div>
+                <div class="relative inline-flex items-center">
+                  <input type="checkbox" id="setting-news-enabled" class="sr-only peer" />
+                  <div class="w-11 h-6 bg-slate-300 dark:bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-600 dark:peer-checked:bg-neonCyan"></div>
+                </div>
+              </label>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-400 mb-1">Latest News Text *</label>
+                <input
+                  type="text"
+                  id="setting-news-text"
+                  required
+                  placeholder="🔥 Flash Sale! Get 50% OFF on All Viral Reels Packs Today!"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-400 mb-1">
+                  Countdown End Time (Optional)
+                </label>
+                <input
+                  type="datetime-local"
+                  id="setting-news-endtime"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+                />
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  <button type="button" onclick="setNewsTimerPreset(1)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-matte hover:bg-sky-500/15 dark:hover:bg-neonCyan/15 border border-slate-200 dark:border-cardBorder text-[11px] font-semibold text-slate-700 dark:text-zinc-300 transition">
+                    +1 Hour
+                  </button>
+                  <button type="button" onclick="setNewsTimerPreset(6)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-matte hover:bg-sky-500/15 dark:hover:bg-neonCyan/15 border border-slate-200 dark:border-cardBorder text-[11px] font-semibold text-slate-700 dark:text-zinc-300 transition">
+                    +6 Hours
+                  </button>
+                  <button type="button" onclick="setNewsTimerPreset(24)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-matte hover:bg-sky-500/15 dark:hover:bg-neonCyan/15 border border-slate-200 dark:border-cardBorder text-[11px] font-semibold text-slate-700 dark:text-zinc-300 transition">
+                    +24 Hours
+                  </button>
+                  <button type="button" onclick="clearNewsTimerPreset()" class="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-[11px] font-semibold text-rose-500 dark:text-rose-400 transition">
+                    Clear Timer
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-600 to-cyan-500 dark:from-neonCyan dark:to-sky-400 text-white dark:text-matte font-display font-extrabold text-xs sm:text-sm shadow-md dark:shadow-neon hover:brightness-105 transition">
+                Save News Banner
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Column: Existing Packs List -->
+        <div class="lg:col-span-7">
+          <div class="p-6 rounded-3xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder shadow-lg dark:shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <h2 class="font-display font-extrabold text-lg text-slate-900 dark:text-white">
+                  Existing Reels Packs (<span id="admin-total-packs">0</span>)
+                </h2>
+                <p class="text-xs text-slate-500 dark:text-zinc-400">Manage your live storefront bundles below</p>
+              </div>
+              <button onclick="resetToDemoPacks()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-matte border border-slate-200 dark:border-cardBorder hover:border-amber-500/50 dark:hover:border-amberAccent/50 text-xs font-semibold text-slate-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amberAccent transition">
+                <i class="fa-solid fa-rotate-left mr-1"></i> Reset Demo Packs
+              </button>
+            </div>
+
+            <div id="admin-packs-list" class="space-y-3.5 max-h-[980px] overflow-y-auto pr-1">
+              <!-- Admin items injected dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Secret Admin Passcode Modal -->
+  <div id="passcode-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder p-6 shadow-2xl relative">
+      <button onclick="closeModal('passcode-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-matte flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="w-12 h-12 rounded-2xl bg-sky-500/15 dark:bg-neonCyan/15 text-sky-600 dark:text-neonCyan flex items-center justify-center text-xl mb-4">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <h3 class="font-display font-extrabold text-xl text-slate-900 dark:text-white">Admin Access</h3>
+      <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">Enter Admin Passcode to open SD REELS BOX Control Panel.</p>
+
+      <form onsubmit="submitAdminPasscode(event)" class="mt-5 space-y-4">
+        <input
+          type="password"
+          id="admin-passcode-field"
+          inputmode="numeric"
+          maxlength="10"
+          placeholder="••••••"
+          required
+          class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-center font-display font-black text-xl tracking-[0.4em] text-sky-600 dark:text-neonCyan focus:outline-none focus:border-sky-500 dark:focus:border-neonCyan"
+        />
+        <p id="passcode-error-msg" class="hidden text-xs text-rose-500 dark:text-rose-400 font-semibold text-center">
+          <i class="fa-solid fa-circle-exclamation mr-1"></i> Invalid Passcode! Please try again.
+        </p>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-sky-600 dark:bg-neonCyan text-white dark:text-matte font-display font-extrabold text-sm shadow-md dark:shadow-neon hover:brightness-105 transition">
+          Verify &amp; Enter
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Direct Payment Gateway & Instant Google Drive Unlock Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder p-6 shadow-2xl relative my-auto">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-matte flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-rose-500 transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- STEP 1: Live Gateway QR, Direct UPI App Pay & Auto Status Check -->
+      <div id="checkout-step-pay">
+        <div class="flex items-center gap-3.5 pb-4 border-b border-slate-200 dark:border-cardBorder">
+          <img id="modal-pack-img" src="" alt="Pack Cover" class="w-16 h-16 rounded-2xl object-cover bg-slate-100 dark:bg-matte border border-slate-200 dark:border-cardBorder shrink-0" />
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500/15 dark:bg-neonCyan/15 text-sky-700 dark:text-neonCyan">
+              Instant Drive Delivery
+            </span>
+            <h3 id="modal-pack-title" class="font-display font-bold text-base text-slate-900 dark:text-white truncate mt-1">Pack Name</h3>
+            <div class="font-display font-black text-xl text-amber-600 dark:text-amberAccent mt-0.5" id="modal-pack-price">₹149</div>
+          </div>
+        </div>
+
+        <!-- Gateway Live Status Pill -->
+        <div class="mt-3.5 flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-xs">
+          <span id="gateway-status-indicator" class="inline-flex items-center gap-2 font-semibold text-sky-700 dark:text-neonCyan">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            <span>Generating Gateway QR...</span>
+          </span>
+          <span id="gateway-order-id-pill" class="hidden font-mono text-[11px] text-slate-500 dark:text-zinc-400"></span>
+        </div>
+
+        <!-- Dynamic Payment Gateway QR Code & Direct UPI App Redirect -->
+        <div class="mt-3.5 p-4 rounded-2xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder text-center">
+          <p class="text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-2.5">Scan QR or Tap Pay via UPI App</p>
+          <div class="w-44 h-44 mx-auto p-2 bg-white rounded-2xl border border-slate-200 dark:border-transparent shadow-sm flex items-center justify-center overflow-hidden relative">
+            <img id="modal-upi-qr" src="https://ibb.co/xqhwGJSm" alt="Payment QR Code" onerror="handleQrImageError(this)" class="w-full h-full object-contain rounded-xl" />
+          </div>
+
+          <!-- Direct Redirect to Customer's UPI App with UPI ID & Amount -->
+          <div class="mt-3">
+            <a
+              id="direct-upi-pay-btn"
+              href="upi://pay?pa=sdreelsbox@upi&pn=SD%20REELS%20BOX&cu=INR"
+              onclick="triggerDirectUpiRedirect(event)"
+              class="w-full py-2.5 px-4 rounded-xl bg-sky-600 dark:bg-neonCyan text-white dark:text-matte font-display font-extrabold text-xs sm:text-sm shadow-sm dark:shadow-neon hover:brightness-105 inline-flex items-center justify-center gap-2 transition"
+            >
+              <i class="fa-solid fa-bolt"></i>
+              <span id="direct-upi-btn-label">Pay ₹149 via UPI App</span>
+            </a>
+          </div>
+
+          <div class="mt-3 flex items-center justify-center gap-2">
+            <code id="modal-upi-id" class="px-3 py-1.5 rounded-lg bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder text-xs font-mono font-bold text-sky-700 dark:text-neonCyan">
+              sdreelsbox@upi
+            </code>
+            <button type="button" onclick="copyTextById('modal-upi-id', 'UPI ID copied to clipboard!')" class="px-3 py-1.5 rounded-lg bg-sky-500/15 dark:bg-neonCyan/15 hover:bg-sky-500/25 dark:hover:bg-neonCyan/25 text-sky-700 dark:text-neonCyan text-xs font-bold transition">
+              <i class="fa-regular fa-copy mr-1"></i> Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Mandatory Non-Refundable Checkbox & Verify Payment Button -->
+        <div class="mt-4 space-y-3.5">
+          <label
+            id="non-refundable-wrapper"
+            for="nonRefundableCheck"
+            class="flex items-center gap-3 p-3 rounded-xl bg-amber-500/10 dark:bg-amberAccent/10 border border-amber-500/35 dark:border-amberAccent/35 cursor-pointer select-none transition-all"
+          >
+            <input
+              type="checkbox"
+              id="nonRefundableCheck"
+              onchange="handleNonRefundableToggle()"
+              class="w-4 h-4 rounded accent-sky-600 dark:accent-neonCyan cursor-pointer shrink-0"
+            />
+            <span class="text-xs font-bold text-slate-800 dark:text-amber-300">
+              This Payment is Not Refundable !
+            </span>
+          </label>
+
+          <button
+            type="button"
+            id="verify-unlock-btn"
+            onclick="checkGatewayPaymentAndUnlock()"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-emerald-500 dark:from-neonCyan dark:to-emerald-400 text-white dark:text-matte font-display font-extrabold text-sm shadow-md dark:shadow-neon opacity-55 cursor-not-allowed flex items-center justify-center gap-2 transition"
+          >
+            <i class="fa-solid fa-unlock-keyhole text-base"></i>
+            <span>Verify Payment &amp; Unlock Reel Pack</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Payment Verified & Instant Google Drive Link Unlocked -->
+      <div id="checkout-step-unlocked" class="hidden text-center py-2">
+        <div class="w-16 h-16 mx-auto rounded-full bg-sky-500/15 dark:bg-neonCyan/15 text-sky-600 dark:text-neonCyan flex items-center justify-center text-3xl mb-3 shadow-md dark:shadow-neon">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-amber-500/15 dark:bg-amberAccent/15 text-amber-700 dark:text-amberAccent text-[11px] font-bold">
+          PAYMENT VERIFIED • ACCESS UNLOCKED
+        </span>
+        <h3 id="unlocked-title" class="font-display font-extrabold text-xl text-slate-900 dark:text-white mt-2.5">Reels Pack Unlocked!</h3>
+        <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">
+          Saved to <strong>My Purchases</strong> in the top header. Click below to open your Google Drive folder immediately.
+        </p>
+
+        <div class="mt-5 p-4 rounded-2xl bg-slate-50 dark:bg-matte border border-sky-500/40 dark:border-neonCyan/40 text-left">
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-neonCyan mb-1.5">
+            <i class="fa-brands fa-google-drive mr-1"></i> Google Drive Folder Link
+          </label>
+          <div class="flex items-center gap-2">
+            <input
+              type="text"
+              id="unlocked-drive-input"
+              readonly
+              class="w-full px-3 py-2 rounded-lg bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder text-xs font-mono text-slate-800 dark:text-zinc-200 focus:outline-none"
+            />
+            <button type="button" onclick="copyUnlockedDriveUrl()" class="px-3 py-2 rounded-lg bg-slate-200 dark:bg-zinc-800 hover:bg-slate-300 dark:hover:bg-zinc-700 text-slate-900 dark:text-white text-xs font-bold shrink-0 transition">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+          <a
+            id="unlocked-drive-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-emerald-500 dark:from-neonCyan dark:to-emerald-400 text-white dark:text-matte font-display font-extrabold text-sm shadow-md dark:shadow-neon flex items-center justify-center gap-2 hover:brightness-105 transition"
+          >
+            <i class="fa-brands fa-google-drive"></i>
+            <span>Open Google Drive</span>
+          </a>
+          <button type="button" onclick="closeCheckoutModal()" class="px-5 py-3.5 rounded-xl bg-slate-100 dark:bg-matte border border-slate-200 dark:border-cardBorder text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. My Purchases Modal / Drawer -->
+  <div id="purchases-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder p-6 shadow-2xl relative">
+      <button onclick="closeModal('purchases-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-matte flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-rose-500 transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-2xl bg-sky-500/15 dark:bg-neonCyan/15 text-sky-600 dark:text-neonCyan flex items-center justify-center text-lg">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-extrabold text-lg text-slate-900 dark:text-white">My Purchases</h3>
+          <p class="text-xs text-slate-500 dark:text-zinc-400">Your unlocked reels bundles &amp; Google Drive links</p>
+        </div>
+      </div>
+
+      <div id="purchases-list-container" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+        <!-- Purchased items rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Privacy Policy Modal -->
+  <div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder p-6 shadow-2xl relative">
+      <button onclick="closeModal('privacy-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-matte flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-rose-500 transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-2xl bg-sky-500/15 dark:bg-neonCyan/15 text-sky-600 dark:text-neonCyan flex items-center justify-center text-lg">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-extrabold text-lg text-slate-900 dark:text-white">Privacy Policy</h3>
+          <p class="text-xs text-slate-500 dark:text-zinc-400">SD REELS BOX • Last Updated 2026</p>
+        </div>
+      </div>
+      <div class="space-y-3.5 text-xs sm:text-sm text-slate-600 dark:text-zinc-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-2">
+        <p><strong class="text-slate-900 dark:text-white">1. Minimal Data Collection:</strong> We do not require account registration or store sensitive personal details. Payments are processed via automated UPI gateway verification.</p>
+        <p><strong class="text-slate-900 dark:text-white">2. Payment Security:</strong> All UPI payments are completed directly through your chosen UPI app (GPay, PhonePe, Paytm, FamPay, etc.). SD REELS BOX never collects, sees, or stores your UPI PIN, bank account, or card credentials.</p>
+        <p><strong class="text-slate-900 dark:text-white">3. Local Browser Storage:</strong> Your unlocked reels packs, Google Drive links, and Dark/Light theme preference are saved locally in your browser's <code class="text-sky-600 dark:text-neonCyan">localStorage</code> so you can access them anytime under <strong>My Purchases</strong>.</p>
+        <p><strong class="text-slate-900 dark:text-white">4. Google Drive Delivery:</strong> Digital bundles are delivered via Google Drive folder links immediately after payment confirmation. Accessing those links is subject to Google's standard privacy and security policies.</p>
+        <p><strong class="text-slate-900 dark:text-white">5. Support:</strong> If you have any questions regarding your unlocked links or privacy, please reach out to us directly via our official <strong>Telegram Support</strong> bot.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Terms & Conditions Modal -->
+  <div id="terms-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder p-6 shadow-2xl relative">
+      <button onclick="closeModal('terms-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-matte flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-rose-500 transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-2xl bg-amber-500/15 dark:bg-amberAccent/15 text-amber-600 dark:text-amberAccent flex items-center justify-center text-lg">
+          <i class="fa-solid fa-file-contract"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-extrabold text-lg text-slate-900 dark:text-white">Terms &amp; Conditions</h3>
+          <p class="text-xs text-slate-500 dark:text-zinc-400">SD REELS BOX • Digital Store Terms</p>
+        </div>
+      </div>
+      <div class="space-y-3.5 text-xs sm:text-sm text-slate-600 dark:text-zinc-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-2">
+        <p><strong class="text-slate-900 dark:text-white">1. Instant Digital Delivery:</strong> All products on SD REELS BOX are digital viral reels bundles delivered immediately via Google Drive links upon UPI payment confirmation.</p>
+        <p><strong class="text-slate-900 dark:text-white">2. Strict No-Refund Policy:</strong> Because digital files and Google Drive links are unlocked instantly after purchase, <strong>all payments are strictly non-refundable</strong>. Please review pack descriptions carefully before paying.</p>
+        <p><strong class="text-slate-900 dark:text-white">3. Creator Usage License:</strong> Purchased reels packs are licensed for personal and creator use on platforms like Instagram Reels, YouTube Shorts, and social media pages.</p>
+        <p><strong class="text-slate-900 dark:text-white">4. No Reselling or Redistribution:</strong> You may not resell, redistribute, or publicly share the raw Google Drive folder links provided after purchase.</p>
+        <p><strong class="text-slate-900 dark:text-white">5. Support &amp; Link Assistance:</strong> If you face any issue accessing your Google Drive link after payment, contact us on <strong>Telegram Support</strong> for quick assistance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER (NO ADMIN BUTTON, NO PHONE/EMAIL) ==================== -->
+  <footer class="border-t border-slate-200 dark:border-zinc-800/80 bg-white dark:bg-[#070709] mt-auto transition-colors">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <!-- Brand Block -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-[#0f171c] border border-sky-500/35 dark:border-cyan-500/35 p-1 flex items-center justify-center overflow-hidden shrink-0">
+              <img
+                id="footer-brand-logo-img"
+                src="https://ibb.co/zHZKhS3W"
+                alt="SD REELS BOX Logo"
+                onerror="handleBrandLogoError(this, 'footer-logo-fallback')"
+                class="w-full h-full object-cover rounded-lg"
+              />
+              <svg id="footer-logo-fallback" class="hidden w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#06b6d4" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M15 13L23.5 18L15 23V13Z" fill="#06b6d4"/>
+              </svg>
+            </div>
+            <span id="footer-store-name" class="font-display font-black text-xl tracking-tight text-slate-900 dark:text-white">SD REELS BOX</span>
+          </div>
+          <p class="mt-4 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed max-w-md">
+            Premium viral reels bundles for Instagram Reels &amp; YouTube Shorts creators. Instant Google Drive access after UPI payment.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3">
+          <h3 class="font-display font-extrabold text-xs uppercase tracking-[0.18em] text-slate-900 dark:text-white mb-4">
+            QUICK LINKS
+          </h3>
+          <ul class="space-y-3 text-sm font-medium text-slate-600 dark:text-zinc-400">
+            <li>
+              <button onclick="scrollToPacksSection()" class="hover:text-sky-600 dark:hover:text-neonCyan transition">
+                Reels Packs
+              </button>
+            </li>
+            <li>
+              <button onclick="openPurchasesModal()" class="hover:text-sky-600 dark:hover:text-neonCyan transition">
+                My Purchases
+              </button>
+            </li>
+            <li>
+              <button onclick="openModal('privacy-modal')" class="hover:text-sky-600 dark:hover:text-neonCyan transition">
+                Privacy Policy
+              </button>
+            </li>
+            <li>
+              <button onclick="openModal('terms-modal')" class="hover:text-sky-600 dark:hover:text-neonCyan transition">
+                Terms &amp; Conditions
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="md:col-span-4">
+          <h3 class="font-display font-extrabold text-xs uppercase tracking-[0.18em] text-slate-900 dark:text-white mb-4">
+            SUPPORT
+          </h3>
+          <a
+            id="footer-telegram-link"
+            href="https://t.me/SDREELBOXSUPPORT_bot"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-sky-500/10 dark:bg-cyan-950/45 hover:bg-sky-500/20 dark:hover:bg-cyan-950/75 border border-sky-500/40 dark:border-cyan-500/35 text-sm font-semibold text-sky-700 dark:text-neonCyan transition"
+          >
+            <span>Telegram Support</span>
+            <span class="text-base leading-none">&#8599;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="mt-10 pt-6 border-t border-slate-200 dark:border-zinc-800/70 text-center sm:text-left">
+        <p class="text-xs text-slate-500 dark:text-zinc-500">© 2026 SD REELS BOX. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // ==================== PAYMENT GATEWAY CONFIG ====================
+    const FAMPAY_SERVERLESS_ENDPOINT = "/api/fampay";
+    const FAMPAY_API_BASE = "https://fampay-flame.vercel.app";
+    const FAMPAY_CREATE_ENDPOINT = FAMPAY_API_BASE + "/api/v1/fampay/create";
+    const FAMPAY_API_KEY = "fam_live_d82238ac65d24887b04bc0af2d40cded";
+
+    // Constants
+    const ADMIN_CODE = "300811";
+    const STORAGE_PACKS_KEY = "sd_reels_box_packs_v3";
+    const STORAGE_SETTINGS_KEY = "sd_reels_box_settings_v3";
+    const STORAGE_PURCHASES_KEY = "sd_reels_box_purchases_v3";
+    const STORAGE_THEME_KEY = "sd_reels_box_theme_v1";
+    const STORAGE_LOGO_CACHE_KEY = "sd_reels_box_logo_direct_v1";
+    const STORAGE_QR_CACHE_KEY = "sd_reels_box_qr_direct_v1";
+    const STORAGE_GH_CONFIG_KEY = "sd_reels_box_gh_config_v1";
+
+    const BRAND_LOGO_PAGE_URL = "https://ibb.co/zHZKhS3W";
+    const BRAND_LOGO_DIRECT_CANDIDATES = [
+      "https://i.ibb.co/zHZKhS3W/logo.png",
+      "https://i.ibb.co/zHZKhS3W/image.png",
+      "https://i.ibb.co/zHZKhS3W/logo.jpg"
+    ];
+
+    const DEFAULT_QR_PAGE_URL = "https://ibb.co/xqhwGJSm";
+    const DEFAULT_QR_DIRECT_CANDIDATES = [
+      "https://i.ibb.co/xqhwGJSm/qr.png",
+      "https://i.ibb.co/xqhwGJSm/image.png",
+      "https://i.ibb.co/xqhwGJSm/qr.jpg"
+    ];
+
+    // Default Pre-Loaded Demo Reels Packs
+    const INITIAL_PACKS = [
+      {
+        id: "demo-pack-1",
+        name: "Cricket & IPL Viral Edits",
+        description: "High-energy IPL stadium moments, Virat Kohli & MS Dhoni 4K slow-mo transitions, crisp 60FPS edits with zero watermark.",
+        price: 149,
+        image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=900&q=80",
+        driveLink: "https://drive.google.com/drive/folders/1demo-cricket-ipl-viral-reels"
+      },
+      {
+        id: "demo-pack-2",
+        name: "Luxury Supercars & Lifestyle",
+        description: "Supercar night drives, Lamborghini, Porsche & BMW M4 cinematic clips ready for Instagram theme pages & YouTube Shorts.",
+        price: 199,
+        image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=80",
+        driveLink: "https://drive.google.com/drive/folders/1demo-luxury-cars-aesthetic-reels"
+      },
+      {
+        id: "demo-pack-3",
+        name: "Dark Motivation & Hustle",
+        description: "High-retention dark aesthetic workout clips, mindset hooks, and sigma hustle reels formatted in 1080x1920 vertical HD.",
+        price: 99,
+        image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80",
+        driveLink: "https://drive.google.com/drive/folders/1demo-dark-motivation-gym-reels"
+      }
+    ];
+
+    // Default Store & Payment Settings
+    const INITIAL_SETTINGS = {
+      merchantName: "SD REELS BOX",
+      upiId: "sdreelsbox@upi",
+      qrImageUrl: "https://ibb.co/xqhwGJSm",
+      telegramLink: "https://t.me/SDREELBOXSUPPORT_bot",
+      newsEnabled: false,
+      newsText: "🔥 Flash Sale! Get Instant Access to Viral Reels Packs Today!",
+      newsEndTime: ""
+    };
+
+    // Fallback SVG Thumbnail Data URI
+    const FALLBACK_THUMB = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">' +
+        '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#09090b"/><stop offset="100%" stop-color="#18181b"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="800" height="500" fill="url(#bg)"/>' +
+        '<circle cx="400" cy="220" r="56" fill="#00e5ff" fill-opacity="0.15"/>' +
+        '<polygon points="388,195 388,245 430,220" fill="#00e5ff"/>' +
+        '<text x="400" y="320" fill="#f4f4f5" font-family="sans-serif" font-size="24" font-weight="bold" text-anchor="middle">SD REELS BOX</text>' +
+        '<text x="400" y="352" fill="#f59e0b" font-family="sans-serif" font-size="14" text-anchor="middle">4K Viral Reels Bundle</text>' +
+      '</svg>'
+    );
+
+    // State Variables
+    let packs = [];
+    let settings = {};
+    let purchases = [];
+    let activeCheckoutPack = null;
+    let activeGatewayOrder = null;
+    let gatewayPollInterval = null;
+    let isAdminUnlocked = false;
+    let tapTimestamps = [];
+    let newsTimerInterval = null;
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      resolveBrandLogoUrl();
+      loadAppState();
+      syncSettingsUI();
+      renderStorePacks();
+      updatePurchasesBadge();
+      loadGitHubConfigUI();
+      fetchLiveStoreDataFromGitHub();
+    });
+
+    // Helper: Resolve any ibb.co share link into its direct og:image URL via multi-proxy fallback
+    async function resolveImgbbDirectUrl(pageUrl, cacheKey) {
+      if (!pageUrl) return null;
+      if (/^https?:\/\/i\.ibb\.co\//i.test(pageUrl)) return pageUrl;
+
+      const cached = localStorage.getItem(cacheKey);
+      if (cached && cached.startsWith("http")) return cached;
+
+      const proxies = [
+        "https://api.allorigins.win/get?url=" + encodeURIComponent(pageUrl),
+        "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(pageUrl),
+        "https://corsproxy.io/?" + encodeURIComponent(pageUrl)
+      ];
+
+      for (const proxyUrl of proxies) {
+        try {
+          const res = await fetch(proxyUrl);
+          if (!res.ok) continue;
+          const raw = await res.text();
+          let html = raw;
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.contents) html = parsed.contents;
+          } catch (_) {}
+          const match =
+            html.match(/property=["']og:image["']\s+content=["']([^"']+)["']/i) ||
+            html.match(/content=["']([^"']+)["']\s+property=["']og:image["']/i) ||
+            html.match(/https:\/\/i\.ibb\.co\/[^"'\s<>]+/i);
+          const directUrl = match ? (match[1] || match[0]) : null;
+          if (directUrl && directUrl.startsWith("http")) {
+            localStorage.setItem(cacheKey, directUrl);
+            return directUrl;
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    async function resolveBrandLogoUrl() {
+      const navImg = document.getElementById("nav-brand-logo-img");
+      const footerImg = document.getElementById("footer-brand-logo-img");
+      if (!navImg || !footerImg) return;
+
+      const directUrl = await resolveImgbbDirectUrl(BRAND_LOGO_PAGE_URL, STORAGE_LOGO_CACHE_KEY);
+      if (directUrl) {
+        navImg.src = directUrl;
+        footerImg.src = directUrl;
+        navImg.classList.remove("hidden");
+        footerImg.classList.remove("hidden");
+        document.getElementById("nav-logo-fallback")?.classList.add("hidden");
+        document.getElementById("footer-logo-fallback")?.classList.add("hidden");
+      }
+    }
+
+    function handleBrandLogoError(imgEl, fallbackId) {
+      const attempt = Number(imgEl.dataset.attempt || 0);
+      if (attempt < BRAND_LOGO_DIRECT_CANDIDATES.length) {
+        imgEl.dataset.attempt = String(attempt + 1);
+        imgEl.src = BRAND_LOGO_DIRECT_CANDIDATES[attempt];
+        return;
+      }
+      imgEl.classList.add("hidden");
+      const fallback = document.getElementById(fallbackId);
+      if (fallback) fallback.classList.remove("hidden");
+    }
+
+    async function resolveQrImageUrl(qrUrl) {
+      const qrImg = document.getElementById("modal-upi-qr");
+      if (!qrImg) return;
+      const targetUrl = qrUrl || DEFAULT_QR_PAGE_URL;
+      qrImg.dataset.attempt = "0";
+      qrImg.src = targetUrl;
+
+      if (/^https?:\/\/ibb\.co\//i.test(targetUrl)) {
+        const directUrl = await resolveImgbbDirectUrl(targetUrl, STORAGE_QR_CACHE_KEY);
+        if (directUrl) {
+          qrImg.src = directUrl;
+        }
+      }
+    }
+
+    function handleQrImageError(imgEl) {
+      const attempt = Number(imgEl.dataset.attempt || 0);
+      if (attempt < DEFAULT_QR_DIRECT_CANDIDATES.length) {
+        imgEl.dataset.attempt = String(attempt + 1);
+        imgEl.src = DEFAULT_QR_DIRECT_CANDIDATES[attempt];
+        return;
+      }
+      const upi = encodeURIComponent(settings.upiId || "sdreelsbox@upi");
+      const name = encodeURIComponent(settings.merchantName || "SD REELS BOX");
+      const amt = activeCheckoutPack ? activeCheckoutPack.price : "";
+      const upiUri = "upi://pay?pa=" + upi + "&pn=" + name + (amt ? "&am=" + amt : "") + "&cu=INR";
+      imgEl.onerror = null;
+      imgEl.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(upiUri);
+    }
+
+    // ==================== DARK & LIGHT MODE THEME ====================
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
+      const isDark = savedTheme !== "light";
+      applyTheme(isDark);
+    }
+
+    function toggleTheme() {
+      const currentlyDark = document.documentElement.classList.contains("dark");
+      const nextDark = !currentlyDark;
+      applyTheme(nextDark);
+      localStorage.setItem(STORAGE_THEME_KEY, nextDark ? "dark" : "light");
+    }
+
+    function applyTheme(isDark) {
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById("theme-toggle-icon");
+      if (isDark) {
+        htmlEl.classList.add("dark");
+        if (iconEl) iconEl.className = "fa-solid fa-sun text-base";
+      } else {
+        htmlEl.classList.remove("dark");
+        if (iconEl) iconEl.className = "fa-solid fa-moon text-base text-slate-700";
+      }
+    }
+
+    // ==================== STATE PERSISTENCE ====================
+    function loadAppState() {
+      try {
+        const savedPacks = localStorage.getItem(STORAGE_PACKS_KEY);
+        const parsed = savedPacks ? JSON.parse(savedPacks) : null;
+        packs = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...INITIAL_PACKS];
+      } catch (e) {
+        packs = [...INITIAL_PACKS];
+      }
+
+      try {
+        const savedSettings = localStorage.getItem(STORAGE_SETTINGS_KEY);
+        settings = savedSettings ? { ...INITIAL_SETTINGS, ...JSON.parse(savedSettings) } : { ...INITIAL_SETTINGS };
+      } catch (e) {
+        settings = { ...INITIAL_SETTINGS };
+      }
+
+      try {
+        const savedPurchases = localStorage.getItem(STORAGE_PURCHASES_KEY);
+        purchases = savedPurchases ? JSON.parse(savedPurchases) : [];
+      } catch (e) {
+        purchases = [];
+      }
+    }
+
+    function persistPacks() {
+      localStorage.setItem(STORAGE_PACKS_KEY, JSON.stringify(packs));
+      autoPushToGitHubIfConfigured();
+    }
+
+    function persistSettings() {
+      localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
+      autoPushToGitHubIfConfigured();
+    }
+
+    function persistPurchases() {
+      localStorage.setItem(STORAGE_PURCHASES_KEY, JSON.stringify(purchases));
+      updatePurchasesBadge();
+    }
+
+    function syncSettingsUI() {
+      const storeName = settings.merchantName || "SD REELS BOX";
+      const tgLink = settings.telegramLink || "https://t.me/SDREELBOXSUPPORT_bot";
+      document.getElementById("nav-store-name").textContent = storeName;
+      document.getElementById("footer-store-name").textContent = storeName;
+      document.title = storeName + " | Viral Reels Packs Store";
+      document.getElementById("footer-telegram-link").href = tgLink;
+      const drawerTg = document.getElementById("drawer-telegram-link");
+      if (drawerTg) drawerTg.href = tgLink;
+
+      const merchantInput = document.getElementById("setting-merchant-name");
+      const upiInput = document.getElementById("setting-upi-id");
+      const qrInput = document.getElementById("setting-qr-link");
+      const tgInput = document.getElementById("setting-telegram-link");
+      if (merchantInput) merchantInput.value = storeName;
+      if (upiInput) upiInput.value = settings.upiId || "sdreelsbox@upi";
+      if (qrInput) qrInput.value = settings.qrImageUrl || DEFAULT_QR_PAGE_URL;
+      if (tgInput) tgInput.value = tgLink;
+
+      syncNewsBarUI();
+    }
+
+    // ==================== TOP NEWS BAR & COUNTDOWN ====================
+    function syncNewsBarUI() {
+      const bar = document.getElementById("top-news-bar");
+      const marqueeText = document.getElementById("top-news-marquee-text");
+      const timerBadge = document.getElementById("top-news-timer-badge");
+      const timerText = document.getElementById("top-news-timer-text");
+      const enabledCheckbox = document.getElementById("setting-news-enabled");
+      const textInput = document.getElementById("setting-news-text");
+      const endTimeInput = document.getElementById("setting-news-endtime");
+      const statusPill = document.getElementById("news-status-pill");
+
+      if (enabledCheckbox) enabledCheckbox.checked = Boolean(settings.newsEnabled);
+      if (textInput) textInput.value = settings.newsText || "";
+      if (endTimeInput) endTimeInput.value = settings.newsEndTime || "";
+
+      if (statusPill) {
+        if (settings.newsEnabled) {
+          statusPill.textContent = "LIVE ON";
+          statusPill.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400";
+        } else {
+          statusPill.textContent = "OFF";
+          statusPill.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-zinc-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400";
+        }
+      }
+
+      if (newsTimerInterval) {
+        clearInterval(newsTimerInterval);
+        newsTimerInterval = null;
+      }
+
+      if (!settings.newsEnabled) {
+        bar.classList.add("hidden");
+        return;
+      }
+
+      marqueeText.textContent = settings.newsText || "🔥 Flash Sale! Get Instant Access to Viral Reels Packs Today!";
+      bar.classList.remove("hidden");
+
+      if (settings.newsEndTime) {
+        const endTs = new Date(settings.newsEndTime).getTime();
+        if (!isNaN(endTs)) {
+          const updateClock = () => {
+            const diff = endTs - Date.now();
+            if (diff <= 0) {
+              timerBadge.classList.add("hidden");
+              timerBadge.classList.remove("inline-flex");
+              clearInterval(newsTimerInterval);
+              return;
+            }
+            const hrs = Math.floor(diff / 3600000);
+            const mins = Math.floor((diff % 3600000) / 60000);
+            const secs = Math.floor((diff % 60000) / 1000);
+            timerText.textContent =
+              String(hrs).padStart(2, "0") + "h " +
+              String(mins).padStart(2, "0") + "m " +
+              String(secs).padStart(2, "0") + "s";
+            timerBadge.classList.remove("hidden");
+            timerBadge.classList.add("inline-flex");
+          };
+          updateClock();
+          newsTimerInterval = setInterval(updateClock, 1000);
+        } else {
+          timerBadge.classList.add("hidden");
+          timerBadge.classList.remove("inline-flex");
+        }
+      } else {
+        timerBadge.classList.add("hidden");
+        timerBadge.classList.remove("inline-flex");
+      }
+    }
+
+    function saveNewsSettings(e) {
+      e.preventDefault();
+      settings.newsEnabled = document.getElementById("setting-news-enabled").checked;
+      settings.newsText = document.getElementById("setting-news-text").value.trim();
+      settings.newsEndTime = document.getElementById("setting-news-endtime").value;
+      persistSettings();
+      syncNewsBarUI();
+      showToast("Latest News banner updated!", "success");
+    }
+
+    function setNewsTimerPreset(hours) {
+      const target = new Date(Date.now() + hours * 3600000);
+      const localISO = new Date(target.getTime() - target.getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 16);
+      document.getElementById("setting-news-endtime").value = localISO;
+    }
+
+    function clearNewsTimerPreset() {
+      document.getElementById("setting-news-endtime").value = "";
+    }
+
+    // ==================== STOREFRONT RENDERING ====================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderStorePacks() {
+      const grid = document.getElementById("packs-grid");
+      const emptyState = document.getElementById("empty-search-state");
+      const query = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const sortBy = document.getElementById("sort-select")?.value || "featured";
+
+      document.getElementById("hero-pack-count").textContent = packs.length;
+
+      let filtered = packs.filter(p =>
+        p.name.toLowerCase().includes(query) ||
+        p.description.toLowerCase().includes(query)
+      );
+
+      if (sortBy === "price-asc") {
+        filtered.sort((a, b) => Number(a.price) - Number(b.price));
+      } else if (sortBy === "price-desc") {
+        filtered.sort((a, b) => Number(b.price) - Number(a.price));
+      }
+
+      document.getElementById("packs-counter-pill").textContent =
+        filtered.length + (filtered.length === 1 ? " Pack Available" : " Packs Available");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered.map(pack => {
+        const safeName = escapeHtml(pack.name);
+        const safeDesc = escapeHtml(pack.description);
+        const safeImg = escapeHtml(pack.image || FALLBACK_THUMB);
+        const safeId = escapeHtml(pack.id);
+        const price = Number(pack.price) || 0;
+
+        return (
+          '<article class="pack-card rounded-3xl bg-white dark:bg-cardDark border border-slate-200 dark:border-cardBorder overflow-hidden flex flex-col justify-between shadow-sm dark:shadow-none">' +
+            '<div>' +
+              '<div class="relative aspect-[16/10] bg-slate-100 dark:bg-matte overflow-hidden">' +
+                '<img src="' + safeImg + '" alt="' + safeName + '" onerror="this.onerror=null;this.src=FALLBACK_THUMB;" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />' +
+                '<span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-bold uppercase tracking-wider text-cyan-300">' +
+                  '<i class="fa-solid fa-bolt mr-1"></i> Instant Drive' +
+                '</span>' +
+              '</div>' +
+              '<div class="p-5 pb-3">' +
+                '<h3 class="font-display font-extrabold text-lg text-slate-900 dark:text-white leading-snug">' + safeName + '</h3>' +
+                '<p class="mt-2 text-xs sm:text-[13px] text-slate-600 dark:text-zinc-400 leading-relaxed line-clamp-3">' + safeDesc + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="px-5 pb-5 pt-3 border-t border-slate-100 dark:border-cardBorder/70 flex items-center justify-between gap-3">' +
+              '<div>' +
+                '<span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">Bundle Price</span>' +
+                '<span class="font-display font-black text-2xl text-amber-600 dark:text-amberAccent">₹' + price + '</span>' +
+              '</div>' +
+              '<button onclick="openCheckoutModal(\'' + safeId + '\')" class="px-5 py-3 rounded-xl bg-sky-600 dark:bg-neonCyan text-white dark:text-matte font-display font-extrabold text-xs sm:text-sm shadow-md dark:shadow-neon hover:brightness-105 flex items-center gap-2 transition cursor-pointer">' +
+                '<span>Buy Now</span>' +
+                '<i class="fa-solid fa-arrow-right text-xs"></i>' +
+              '</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    function resetSearchFilter() {
+      document.getElementById("search-input").value = "";
+      document.getElementById("sort-select").value = "featured";
+      renderStorePacks();
+    }
+
+    // ==================== DIRECT PAYMENT GATEWAY & AUTO UNLOCK ====================
+    function buildUpiDeepLink(pack, customUpiUri) {
+      if (customUpiUri && customUpiUri.startsWith("upi://")) {
+        return customUpiUri;
+      }
+      const upiId = (settings.upiId || "sdreelsbox@upi").trim();
+      const merchantName = (settings.merchantName || "SD REELS BOX").trim();
+      const amount = Number(pack.price).toFixed(2);
+      const note = pack.name.slice(0, 40);
+      return (
+        "upi://pay?pa=" + encodeURIComponent(upiId) +
+        "&pn=" + encodeURIComponent(merchantName) +
+        "&am=" + encodeURIComponent(amount) +
+        "&cu=INR" +
+        "&tn=" + encodeURIComponent(note)
+      );
+    }
+
+    function stopGatewayPolling() {
+      if (gatewayPollInterval) {
+        clearInterval(gatewayPollInterval);
+        gatewayPollInterval = null;
+      }
+    }
+
+    function closeCheckoutModal() {
+      stopGatewayPolling();
+      closeModal("checkout-modal");
+    }
+
+    async function openCheckoutModal(packId) {
+      const pack = packs.find(p => p.id === packId);
+      if (!pack) return;
+      stopGatewayPolling();
+      activeCheckoutPack = pack;
+      activeGatewayOrder = null;
+
+      const defaultUpiId = settings.upiId || "sdreelsbox@upi";
+      const fallbackUpiLink = buildUpiDeepLink(pack);
+
+      document.getElementById("modal-pack-img").src = pack.image || FALLBACK_THUMB;
+      document.getElementById("modal-pack-img").onerror = function () { this.src = FALLBACK_THUMB; };
+      document.getElementById("modal-pack-title").textContent = pack.name;
+      document.getElementById("modal-pack-price").textContent = "₹" + pack.price;
+      document.getElementById("modal-upi-id").textContent = defaultUpiId;
+
+      const directUpiBtn = document.getElementById("direct-upi-pay-btn");
+      const directUpiLabel = document.getElementById("direct-upi-btn-label");
+      if (directUpiBtn) directUpiBtn.href = fallbackUpiLink;
+      if (directUpiLabel) directUpiLabel.textContent = "Pay ₹" + pack.price + " via UPI App";
+
+      const statusEl = document.getElementById("gateway-status-indicator");
+      const orderIdPill = document.getElementById("gateway-order-id-pill");
+      if (statusEl) {
+        statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Connecting Payment Gateway...</span>';
+      }
+      if (orderIdPill) {
+        orderIdPill.classList.add("hidden");
+        orderIdPill.textContent = "";
+      }
+
+      // Reset checkbox
+      const nonRefCheck = document.getElementById("nonRefundableCheck");
+      if (nonRefCheck) nonRefCheck.checked = false;
+      handleNonRefundableToggle();
+
+      document.getElementById("checkout-step-pay").classList.remove("hidden");
+      document.getElementById("checkout-step-unlocked").classList.add("hidden");
+
+      openModal("checkout-modal");
+
+      // Call FamPayApi Gateway to generate live order & dynamic QR
+      await createGatewayPaymentSession(pack);
+    }
+
+    async function gatewayFetchJson(url, options) {
+      const cleanKey = String(FAMPAY_API_KEY || "").trim();
+      const mergedOptions = {
+        ...options,
+        headers: {
+          ...(options.headers || {}),
+          "x-api-key": cleanKey
+        }
+      };
+
+      // 1. Direct fetch first (works when hosted on Vercel / HTTPS if server allows CORS)
+      try {
+        const res = await fetch(url, mergedOptions);
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok, status: res.status, data };
+      } catch (directErr) {
+        // 2. Fallback via CORS relays that forward custom headers cleanly
+        const relays = [
+          "https://corsproxy.io/?url=" + encodeURIComponent(url),
+          "https://api.cors.lol/?url=" + encodeURIComponent(url),
+          "https://thingproxy.freeboard.io/fetch/" + url
+        ];
+        let lastResp = null;
+        for (const relayUrl of relays) {
+          try {
+            const r = await fetch(relayUrl, mergedOptions);
+            const d = await r.json().catch(() => ({}));
+            lastResp = { ok: r.ok, status: r.status, data: d };
+            const errStr = JSON.stringify(d || {});
+            if (r.ok || (!errStr.includes("keyless_legacy_url") && !errStr.includes("invalid_api_key"))) {
+              return lastResp;
+            }
+          } catch (_) {}
+        }
+        if (lastResp) return lastResp;
+        throw directErr;
+      }
+    }
+
+    async function createGatewayPaymentSession(pack) {
+      const statusEl = document.getElementById("gateway-status-indicator");
+      const orderIdPill = document.getElementById("gateway-order-id-pill");
+      const qrImg = document.getElementById("modal-upi-qr");
+      const directUpiBtn = document.getElementById("direct-upi-pay-btn");
+
+      try {
+        const payloadBody = JSON.stringify({
+          amount: Number(pack.price),
+          purpose: pack.name,
+          expiry_minutes: 15
+        });
+
+        let resp = null;
+        // 1. Call Vercel Serverless Proxy (/api/fampay) first when hosted on HTTPS/Vercel
+        if (window.location.protocol.startsWith("http")) {
+          try {
+            const sRes = await fetch(FAMPAY_SERVERLESS_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: payloadBody
+            });
+            if (sRes.status !== 404 && sRes.status !== 405) {
+              const sData = await sRes.json().catch(() => ({}));
+              resp = { ok: sRes.ok, status: sRes.status, data: sData };
+            }
+          } catch (_) {}
+        }
+
+        // 2. Fallback to direct/relay gateway call if /api/fampay is unavailable
+        if (!resp) {
+          resp = await gatewayFetchJson(FAMPAY_CREATE_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-api-key": String(FAMPAY_API_KEY || "").trim()
+            },
+            body: payloadBody
+          });
+        }
+
+        const data = resp.data || {};
+        if (!resp.ok) {
+          throw new Error(data.error || data.message || "Gateway HTTP " + resp.status);
+        }
+
+        const orderPayload = data.data || data.order || data;
+        const orderId =
+          orderPayload.order_id ||
+          orderPayload.orderId ||
+          orderPayload.id ||
+          data.order_id ||
+          data.orderId ||
+          data.id ||
+          "";
+        const upiLink =
+          orderPayload.upi_url ||
+          orderPayload.upiUrl ||
+          orderPayload.upi_link ||
+          orderPayload.intent_url ||
+          orderPayload.upi_intent ||
+          data.upi_url ||
+          data.upi_link ||
+          "";
+        const paymentUrl =
+          orderPayload.payment_url ||
+          orderPayload.paymentUrl ||
+          orderPayload.checkout_url ||
+          data.payment_url ||
+          "";
+        const qrSrc =
+          orderPayload.qr_code ||
+          orderPayload.qrCode ||
+          orderPayload.qr_url ||
+          orderPayload.qrImage ||
+          orderPayload.qr ||
+          data.qr_code ||
+          data.qr_url ||
+          "";
+        const payeeVpa =
+          orderPayload.upi_id ||
+          orderPayload.vpa ||
+          orderPayload.payee_vpa ||
+          data.upi_id ||
+          "";
+
+        activeGatewayOrder = {
+          orderId: String(orderId),
+          upiLink: upiLink,
+          paymentUrl: paymentUrl,
+          raw: orderPayload
+        };
+
+        if (payeeVpa) {
+          document.getElementById("modal-upi-id").textContent = payeeVpa;
+        }
+
+        if (upiLink && directUpiBtn) {
+          directUpiBtn.href = upiLink;
+        } else if (paymentUrl && directUpiBtn) {
+          directUpiBtn.href = paymentUrl;
+        }
+
+        if (qrSrc) {
+          qrImg.onerror = function () {
+            const targetUri = upiLink || paymentUrl || buildUpiDeepLink(pack);
+            qrImg.onerror = null;
+            qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(targetUri);
+          };
+          qrImg.src = qrSrc;
+        } else if (upiLink) {
+          qrImg.onerror = null;
+          qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(upiLink);
+        } else if (paymentUrl) {
+          qrImg.onerror = null;
+          qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(paymentUrl);
+        } else {
+          resolveQrImageUrl(settings.qrImageUrl || DEFAULT_QR_PAGE_URL);
+        }
+
+        if (orderId && orderIdPill) {
+          orderIdPill.textContent = "#" + String(orderId).slice(-10);
+          orderIdPill.classList.remove("hidden");
+        }
+
+        if (statusEl) {
+          statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> <span>Gateway Live • Awaiting Payment</span>';
+        }
+
+        // Start automatic background polling so pack unlocks immediately when PAID
+        if (orderId) {
+          startGatewayStatusPolling(String(orderId));
+        }
+      } catch (err) {
+        activeGatewayOrder = { error: err.message || "Gateway connection error" };
+        resolveQrImageUrl(settings.qrImageUrl || DEFAULT_QR_PAGE_URL);
+        if (statusEl) {
+          statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500"></span> <span>Gateway Offline: ' + escapeHtml(err.message || "Retry") + '</span>';
+        }
+        showToast("Gateway error: " + (err.message || "Check connection / host on Vercel"), "error");
+      }
+    }
+
+    async function queryGatewayOrderStatus(orderId) {
+      // 1. Check via Vercel Serverless Proxy (/api/fampay?orderId=...) first
+      if (window.location.protocol.startsWith("http")) {
+        try {
+          const sRes = await fetch(FAMPAY_SERVERLESS_ENDPOINT + "?orderId=" + encodeURIComponent(orderId));
+          if (sRes.ok) {
+            const data = await sRes.json().catch(() => ({}));
+            const obj = data.data || data.order || data;
+            const status = String(obj.status || data.status || "").toUpperCase();
+            if (status === "PAID" || status === "SUCCESS" || status === "COMPLETED" || obj.paid === true || data.paid === true) {
+              return { paid: true, status: status || "PAID", data: obj };
+            }
+            if (status && status !== "PENDING") {
+              return { paid: false, status: status, data: obj };
+            }
+          }
+        } catch (_) {}
+      }
+
+      const candidateUrls = [
+        FAMPAY_API_BASE + "/api/v1/fampay/status/" + encodeURIComponent(orderId),
+        FAMPAY_API_BASE + "/api/v1/fampay/status?order_id=" + encodeURIComponent(orderId),
+        FAMPAY_API_BASE + "/api/v1/fampay/order/" + encodeURIComponent(orderId),
+        FAMPAY_API_BASE + "/api/v1/orders/" + encodeURIComponent(orderId)
+      ];
+
+      for (const url of candidateUrls) {
+        try {
+          const resp = await gatewayFetchJson(url, {
+            method: "GET",
+            headers: {
+              "x-api-key": FAMPAY_API_KEY
+            }
+          });
+          if (!resp.ok) continue;
+          const data = resp.data || {};
+          const obj = data.data || data.order || data;
+          const status = String(obj.status || data.status || "").toUpperCase();
+          if (status === "PAID" || status === "SUCCESS" || status === "COMPLETED" || obj.paid === true || data.paid === true) {
+            return { paid: true, status: status || "PAID", data: obj };
+          }
+          if (status) {
+            return { paid: false, status: status, data: obj };
+          }
+        } catch (_) {}
+      }
+      return { paid: false, status: "PENDING" };
+    }
+
+    function startGatewayStatusPolling(orderId) {
+      stopGatewayPolling();
+      gatewayPollInterval = setInterval(async () => {
+        if (!activeCheckoutPack || !activeGatewayOrder || activeGatewayOrder.orderId !== orderId) {
+          stopGatewayPolling();
+          return;
+        }
+        const result = await queryGatewayOrderStatus(orderId);
+        if (result.paid) {
+          stopGatewayPolling();
+          const nonRefEl = document.getElementById("nonRefundableCheck");
+          if (nonRefEl) nonRefEl.checked = true;
+          handleNonRefundableToggle();
+          completePackUnlock(orderId);
+        }
+      }, 3500);
+    }
+
+    function triggerDirectUpiRedirect(e) {
+      if (!activeCheckoutPack) return;
+      if (activeGatewayOrder && activeGatewayOrder.upiLink) {
+        e.preventDefault();
+        showToast("Opening UPI app with ₹" + activeCheckoutPack.price + "...", "info");
+        window.location.href = activeGatewayOrder.upiLink;
+        return;
+      }
+      if (activeGatewayOrder && activeGatewayOrder.paymentUrl) {
+        e.preventDefault();
+        window.open(activeGatewayOrder.paymentUrl, "_blank", "noopener,noreferrer");
+        return;
+      }
+      const upiUrl = buildUpiDeepLink(activeCheckoutPack, "");
+      e.preventDefault();
+      showToast("Opening UPI app with ₹" + activeCheckoutPack.price + "...", "info");
+      window.location.href = upiUrl;
+    }
+
+    function handleNonRefundableToggle() {
+      const checked = document.getElementById("nonRefundableCheck").checked;
+      const btn = document.getElementById("verify-unlock-btn");
+      if (checked) {
+        btn.classList.remove("opacity-55", "cursor-not-allowed");
+      } else {
+        btn.classList.add("opacity-55", "cursor-not-allowed");
+      }
+    }
+
+    async function checkGatewayPaymentAndUnlock() {
+      if (!activeCheckoutPack) return;
+
+      const nonRefChecked = document.getElementById("nonRefundableCheck").checked;
+      if (!nonRefChecked) {
+        showToast("Please tick 'This Payment is Not Refundable !' first.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("verify-unlock-btn");
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-base"></i> <span>Checking Gateway Status...</span>';
+
+      try {
+        if (!activeGatewayOrder || !activeGatewayOrder.orderId) {
+          showToast("Gateway order not created yet. Reconnecting gateway...", "info");
+          await createGatewayPaymentSession(activeCheckoutPack);
+          return;
+        }
+
+        const result = await queryGatewayOrderStatus(activeGatewayOrder.orderId);
+        if (result.paid) {
+          stopGatewayPolling();
+          completePackUnlock(activeGatewayOrder.orderId);
+        } else {
+          showToast("Payment status: " + (result.status || "PENDING") + ". Complete UPI payment first!", "error");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-unlock-keyhole text-base"></i> <span>Verify Payment &amp; Unlock Reel Pack</span>';
+      }
+    }
+
+    function completePackUnlock(orderRef) {
+      if (!activeCheckoutPack) return;
+
+      const existingIdx = purchases.findIndex(item => item.packId === activeCheckoutPack.id);
+      const record = {
+        packId: activeCheckoutPack.id,
+        name: activeCheckoutPack.name,
+        price: activeCheckoutPack.price,
+        orderId: orderRef || "PAID",
+        driveLink: activeCheckoutPack.driveLink,
+        date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+      };
+
+      if (existingIdx >= 0) {
+        purchases[existingIdx] = record;
+      } else {
+        purchases.unshift(record);
+      }
+      persistPurchases();
+
+      document.getElementById("unlocked-title").textContent = activeCheckoutPack.name + " Unlocked!";
+      document.getElementById("unlocked-drive-input").value = activeCheckoutPack.driveLink;
+      document.getElementById("unlocked-drive-btn").href = activeCheckoutPack.driveLink;
+
+      document.getElementById("checkout-step-pay").classList.add("hidden");
+      document.getElementById("checkout-step-unlocked").classList.remove("hidden");
+
+      showToast("Payment Verified! Reel Pack Unlocked!", "success");
+    }
+
+    function copyUnlockedDriveUrl() {
+      const input = document.getElementById("unlocked-drive-input");
+      if (!input || !input.value) return;
+      navigator.clipboard.writeText(input.value).then(() => {
+        showToast("Google Drive link copied!", "success");
+      }).catch(() => {
+        input.select();
+        document.execCommand("copy");
+        showToast("Google Drive link copied!", "success");
+      });
+    }
+
+    // ==================== MY PURCHASES MODAL ====================
+    function updatePurchasesBadge() {
+      document.getElementById("purchase-count-badge").textContent = purchases.length;
+      const drawerBadge = document.getElementById("drawer-purchase-count-badge");
+      if (drawerBadge) drawerBadge.textContent = purchases.length;
+    }
+
+    function openPurchasesModal() {
+      const container = document.getElementById("purchases-list-container");
+      if (purchases.length === 0) {
+        container.innerHTML =
+          '<div class="text-center py-10 px-4 rounded-2xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder">' +
+            '<i class="fa-solid fa-box-open text-3xl text-slate-400 dark:text-zinc-600 mb-2"></i>' +
+            '<p class="text-sm font-bold text-slate-800 dark:text-zinc-200">No Purchases Yet</p>' +
+            '<p class="text-xs text-slate-500 dark:text-zinc-500 mt-1">Select any Reels Pack and complete UPI payment to unlock.</p>' +
+          '</div>';
+      } else {
+        container.innerHTML = purchases.map(item =>
+          '<div class="p-4 rounded-2xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder flex items-center justify-between gap-3">' +
+            '<div class="min-w-0">' +
+              '<span class="text-[10px] font-bold uppercase text-amber-600 dark:text-amberAccent">₹' + escapeHtml(item.price) + ' • ' + escapeHtml(item.date || "Unlocked") + '</span>' +
+              '<h4 class="font-display font-bold text-sm text-slate-900 dark:text-white truncate mt-0.5">' + escapeHtml(item.name) + '</h4>' +
+              '<p class="text-[11px] font-mono text-slate-500 dark:text-zinc-500 truncate mt-0.5">Order: ' + escapeHtml(item.orderId || "PAID") + '</p>' +
+            '</div>' +
+            '<a href="' + escapeHtml(item.driveLink || "#") + '" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-sky-600 dark:bg-neonCyan text-white dark:text-matte font-display font-extrabold text-xs shrink-0 hover:brightness-105 transition">' +
+              '<i class="fa-brands fa-google-drive mr-1"></i> Open' +
+            '</a>' +
+          '</div>'
+        ).join("");
+      }
+      openModal("purchases-modal");
+    }
+
+    // ==================== SECRET ADMIN TRIGGER & PANEL ====================
+    function handleSecretLogoTap() {
+      const now = Date.now();
+      tapTimestamps = tapTimestamps.filter(ts => now - ts <= 3000);
+      tapTimestamps.push(now);
+
+      if (tapTimestamps.length >= 5) {
+        tapTimestamps = [];
+        if (isAdminUnlocked) {
+          openAdminPanel();
+        } else {
+          document.getElementById("admin-passcode-field").value = "";
+          document.getElementById("passcode-error-msg").classList.add("hidden");
+          openModal("passcode-modal");
+          setTimeout(() => document.getElementById("admin-passcode-field").focus(), 100);
+        }
+      }
+    }
+
+    function submitAdminPasscode(e) {
+      e.preventDefault();
+      const entered = document.getElementById("admin-passcode-field").value.trim();
+      if (entered === ADMIN_CODE) {
+        isAdminUnlocked = true;
+        closeModal("passcode-modal");
+        openAdminPanel();
+        showToast("Admin Panel Unlocked!", "success");
+      } else {
+        document.getElementById("passcode-error-msg").classList.remove("hidden");
+      }
+    }
+
+    function openAdminPanel() {
+      document.getElementById("storefront-view").classList.add("hidden");
+      document.getElementById("admin-view").classList.remove("hidden");
+      renderAdminPacksList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exitAdminPanel() {
+      document.getElementById("admin-view").classList.add("hidden");
+      document.getElementById("storefront-view").classList.remove("hidden");
+      renderStorePacks();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateAdminImagePreview(url) {
+      const img = document.getElementById("admin-preview-img");
+      const placeholder = document.getElementById("admin-preview-placeholder");
+      if (!url || !url.trim()) {
+        img.classList.add("hidden");
+        placeholder.classList.remove("hidden");
+        return;
+      }
+      img.src = url.trim();
+      img.classList.remove("hidden");
+      placeholder.classList.add("hidden");
+    }
+
+    function onAdminPreviewError() {
+      const img = document.getElementById("admin-preview-img");
+      const placeholder = document.getElementById("admin-preview-placeholder");
+      img.classList.add("hidden");
+      placeholder.classList.remove("hidden");
+    }
+
+    function saveReelsPack(e) {
+      e.preventDefault();
+      const editId = document.getElementById("edit-pack-id").value.trim();
+      const image = document.getElementById("input-pack-image").value.trim();
+      const name = document.getElementById("input-pack-name").value.trim();
+      const description = document.getElementById("input-pack-desc").value.trim();
+      const price = Number(document.getElementById("input-pack-price").value);
+      const driveLink = document.getElementById("input-pack-drive").value.trim();
+
+      if (editId) {
+        const idx = packs.findIndex(p => p.id === editId);
+        if (idx >= 0) {
+          packs[idx] = { id: editId, name, description, price, image, driveLink };
+        }
+        showToast("Reels Pack updated!", "success");
+      } else {
+        packs.unshift({
+          id: "pack-" + Date.now(),
+          name,
+          description,
+          price,
+          image,
+          driveLink
+        });
+        showToast("New Reels Pack added!", "success");
+      }
+
+      persistPacks();
+      resetAdminPackForm();
+      renderAdminPacksList();
+      renderStorePacks();
+    }
+
+    function editReelsPack(packId) {
+      const pack = packs.find(p => p.id === packId);
+      if (!pack) return;
+      document.getElementById("edit-pack-id").value = pack.id;
+      document.getElementById("input-pack-image").value = pack.image;
+      document.getElementById("input-pack-name").value = pack.name;
+      document.getElementById("input-pack-desc").value = pack.description;
+      document.getElementById("input-pack-price").value = pack.price;
+      document.getElementById("input-pack-drive").value = pack.driveLink;
+      updateAdminImagePreview(pack.image);
+
+      document.getElementById("pack-form-heading").innerHTML =
+        '<i class="fa-solid fa-pen-to-square text-amber-500"></i> <span>Edit Reels Pack</span>';
+      document.getElementById("submit-pack-btn").innerHTML =
+        '<i class="fa-solid fa-check"></i> <span>Update Reels Pack</span>';
+      document.getElementById("cancel-edit-btn").classList.remove("hidden");
+      document.getElementById("admin-pack-form").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function deleteReelsPack(packId) {
+      packs = packs.filter(p => p.id !== packId);
+      persistPacks();
+      renderAdminPacksList();
+      renderStorePacks();
+      showToast("Reels Pack deleted.", "info");
+    }
+
+    function resetAdminPackForm() {
+      document.getElementById("admin-pack-form").reset();
+      document.getElementById("edit-pack-id").value = "";
+      updateAdminImagePreview("");
+      document.getElementById("pack-form-heading").innerHTML =
+        '<i class="fa-solid fa-circle-plus text-sky-600 dark:text-neonCyan"></i> <span>Add New Reels Pack</span>';
+      document.getElementById("submit-pack-btn").innerHTML =
+        '<i class="fa-solid fa-floppy-disk"></i> <span>Save Reels Pack</span>';
+      document.getElementById("cancel-edit-btn").classList.add("hidden");
+    }
+
+    function resetToDemoPacks() {
+      packs = [...INITIAL_PACKS];
+      persistPacks();
+      renderAdminPacksList();
+      renderStorePacks();
+      showToast("Demo Reels Packs restored!", "success");
+    }
+
+    function renderAdminPacksList() {
+      const container = document.getElementById("admin-packs-list");
+      document.getElementById("admin-total-packs").textContent = packs.length;
+
+      if (packs.length === 0) {
+        container.innerHTML =
+          '<p class="text-xs text-slate-500 dark:text-zinc-400 text-center py-8">No packs yet. Add one using the form on the left.</p>';
+        return;
+      }
+
+      container.innerHTML = packs.map(pack =>
+        '<div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-matte border border-slate-200 dark:border-cardBorder flex items-center justify-between gap-3">' +
+          '<div class="flex items-center gap-3 min-w-0">' +
+            '<img src="' + escapeHtml(pack.image || FALLBACK_THUMB) + '" onerror="this.onerror=null;this.src=FALLBACK_THUMB;" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-slate-200 dark:border-cardBorder" />' +
+            '<div class="min-w-0">' +
+              '<h4 class="font-display font-bold text-sm text-slate-900 dark:text-white truncate">' + escapeHtml(pack.name) + '</h4>' +
+              '<p class="text-xs font-extrabold text-amber-600 dark:text-amberAccent mt-0.5">₹' + escapeHtml(pack.price) + '</p>' +
+              '<p class="text-[11px] text-slate-500 dark:text-zinc-500 truncate">' + escapeHtml(pack.description) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex items-center gap-1.5 shrink-0">' +
+            '<button onclick="editReelsPack(\'' + escapeHtml(pack.id) + '\')" title="Edit" class="w-9 h-9 rounded-xl bg-sky-500/15 dark:bg-neonCyan/15 text-sky-700 dark:text-neonCyan hover:bg-sky-500/25 flex items-center justify-center transition">' +
+              '<i class="fa-solid fa-pen text-xs"></i>' +
+            '</button>' +
+            '<button onclick="deleteReelsPack(\'' + escapeHtml(pack.id) + '\')" title="Delete" class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-500/25 flex items-center justify-center transition">' +
+              '<i class="fa-solid fa-trash text-xs"></i>' +
+            '</button>' +
+          '</div>' +
+        '</div>'
+      ).join("");
+    }
+
+    function saveStoreSettings(e) {
+      e.preventDefault();
+      settings.merchantName = document.getElementById("setting-merchant-name").value.trim() || "SD REELS BOX";
+      settings.upiId = document.getElementById("setting-upi-id").value.trim() || "sdreelsbox@upi";
+      settings.qrImageUrl = document.getElementById("setting-qr-link").value.trim() || DEFAULT_QR_PAGE_URL;
+      settings.telegramLink = document.getElementById("setting-telegram-link").value.trim() || "https://t.me/SDREELBOXSUPPORT_bot";
+      localStorage.removeItem(STORAGE_QR_CACHE_KEY);
+      persistSettings();
+      syncSettingsUI();
+      resolveQrImageUrl(settings.qrImageUrl);
+      showToast("Store & Payment settings updated!", "success");
+    }
+
+    // ==================== GITHUB LIVE SYNC (store-data.json) ====================
+    function getGitHubConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_GH_CONFIG_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function loadGitHubConfigUI() {
+      const cfg = getGitHubConfig();
+      const badge = document.getElementById("gh-sync-badge");
+      if (!cfg) return;
+      document.getElementById("gh-owner").value = cfg.owner || "";
+      document.getElementById("gh-repo").value = cfg.repo || "";
+      document.getElementById("gh-branch").value = cfg.branch || "main";
+      document.getElementById("gh-token").value = cfg.token || "";
+      if (cfg.owner && cfg.repo && cfg.token && badge) {
+        badge.textContent = "Linked";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400";
+      }
+    }
+
+    async function saveAndSyncGitHub(e) {
+      e.preventDefault();
+      const cfg = {
+        owner: document.getElementById("gh-owner").value.trim(),
+        repo: document.getElementById("gh-repo").value.trim(),
+        branch: document.getElementById("gh-branch").value.trim() || "main",
+        token: document.getElementById("gh-token").value.trim()
+      };
+      localStorage.setItem(STORAGE_GH_CONFIG_KEY, JSON.stringify(cfg));
+      loadGitHubConfigUI();
+      await pushStoreDataToGitHub(cfg, true);
+    }
+
+    async function autoPushToGitHubIfConfigured() {
+      const cfg = getGitHubConfig();
+      if (cfg && cfg.owner && cfg.repo && cfg.token) {
+        await pushStoreDataToGitHub(cfg, false);
+      }
+    }
+
+    async function pushStoreDataToGitHub(cfg, notify) {
+      const btn = document.getElementById("gh-sync-btn");
+      if (btn && notify) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Syncing...</span>';
+      }
+      try {
+        const apiUrl = "https://api.github.com/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo) + "/contents/store-data.json";
+        let sha = null;
+        const getRes = await fetch(apiUrl + "?ref=" + encodeURIComponent(cfg.branch), {
+          headers: {
+            "Authorization": "Bearer " + cfg.token,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+
+        const payload = {
+          updatedAt: new Date().toISOString(),
+          settings: settings,
+          packs: packs
+        };
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+
+        const body = {
+          message: "Update store-data.json via SD REELS BOX Admin",
+          content: encoded,
+          branch: cfg.branch
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": "Bearer " + cfg.token,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || "GitHub API Error (" + putRes.status + ")");
+        }
+
+        if (notify) showToast("Synced live to GitHub (store-data.json)!", "success");
+      } catch (err) {
+        if (notify) showToast("GitHub Sync failed: " + err.message, "error");
+      } finally {
+        if (btn && notify) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> <span>Save &amp; Sync to GitHub</span>';
+        }
+      }
+    }
+
+    async function fetchLiveStoreDataFromGitHub() {
+      try {
+        const res = await fetch("./store-data.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.packs) && data.packs.length > 0) {
+          packs = data.packs;
+          localStorage.setItem(STORAGE_PACKS_KEY, JSON.stringify(packs));
+        }
+        if (data && data.settings) {
+          settings = { ...INITIAL_SETTINGS, ...data.settings };
+          localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
+        }
+        syncSettingsUI();
+        renderStorePacks();
+      } catch (_) {}
+    }
+
+    // ==================== EXPORT UPDATED HTML ====================
+    function exportUpdatedHTML() {
+      let docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      docHtml = docHtml.replace(
+        /const INITIAL_PACKS = \[[\s\S]*?\];/,
+        "const INITIAL_PACKS = " + JSON.stringify(packs, null, 2) + ";"
+      );
+      docHtml = docHtml.replace(
+        /const INITIAL_SETTINGS = \{[\s\S]*?\};/,
+        "const INITIAL_SETTINGS = " + JSON.stringify(settings, null, 2) + ";"
+      );
+
+      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Updated index.html exported!", "success");
+    }
+
+    // ==================== DRAWER, MODALS & UTILITIES ====================
+    function openMenuDrawer() {
+      const overlay = document.getElementById("menu-drawer-overlay");
+      const drawer = document.getElementById("menu-drawer");
+      overlay.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        drawer.classList.remove("translate-x-full");
+      });
+    }
+
+    function closeMenuDrawer() {
+      const overlay = document.getElementById("menu-drawer-overlay");
+      const drawer = document.getElementById("menu-drawer");
+      drawer.classList.add("translate-x-full");
+      setTimeout(() => {
+        overlay.classList.add("hidden");
+      }, 280);
+    }
+
+    function scrollToPacksSection() {
+      if (!document.getElementById("admin-view").classList.contains("hidden")) {
+        exitAdminPanel();
+      }
+      const target = document.getElementById("reels-packs-section");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function copyTextById(elementId, message) {
+      const text = document.getElementById(elementId)?.textContent?.trim();
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(message || "Copied!", "success");
+      }).catch(() => {
+        showToast("Could not copy automatically.", "error");
+      });
+    }
+
+    function showToast(message, type) {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const toast = document.createElement("div");
+      const borderColor =
+        type === "error" ? "border-rose-500/50 text-rose-500 dark:text-rose-400" :
+        type === "info" ? "border-amber-500/50 text-amber-600 dark:text-amberAccent" :
+        "border-sky-500/50 text-sky-700 dark:text-neonCyan";
+
+      toast.className =
+        "pointer-events-auto px-4 py-3 rounded-2xl bg-white/95 dark:bg-cardDark/95 backdrop-blur-md border " +
+        borderColor +
+        " shadow-xl text-xs font-bold flex items-center gap-2.5 transition-all duration-300";
+      toast.innerHTML =
+        '<i class="fa-solid ' +
+        (type === "error" ? "fa-circle-exclamation" : type === "info" ? "fa-circle-info" : "fa-circle-check") +
+        '"></i><span>' + escapeHtml(message) + '</span>';
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-6px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
