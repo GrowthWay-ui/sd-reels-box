@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T14:59:01.563Z",
+  "updatedAt": "2026-12-15T15:02:00.322Z",
   "settings": {
     "merchantName": "SD REELS BOX",
     "upiId": "9341741189@fam",
@@ -14,7 +14,7 @@
       "id": "demo-pack-1",
       "name": "Cricket & IPL Viral Edits",
       "description": "High-energy IPL stadium moments, Virat Kohli & MS Dhoni 4K slow-mo transitions, crisp 60FPS edits with zero watermark.",
-      "price": 149,
+      "price": 2,
       "image": "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=900&q=80",
       "driveLink": "https://drive.google.com/drive/folders/1demo-cricket-ipl-viral-reels"
     },
